@@ -41,16 +41,14 @@ export function ResultsCard({ result }: ResultsCardProps) {
               {result.oreQuinte} ore
             </span>
           </div>
-          {result.studentiDsa > 0 && (
-            <div className="flex justify-between py-2 border-b">
-              <span className="text-muted-foreground">
-                Studenti con DSA
-              </span>
-              <span className="font-medium" data-testid="text-studenti-dsa">
-                {result.studentiDsa}
-              </span>
-            </div>
-          )}
+          <div className="flex justify-between py-2 border-b">
+            <span className="text-muted-foreground">
+              Studenti con DSA
+            </span>
+            <span className="font-medium" data-testid="text-studenti-dsa">
+              {result.studentiDsa}
+            </span>
+          </div>
         </div>
 
         <div className="bg-primary/10 rounded-md p-4 mt-4">
