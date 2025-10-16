@@ -47,6 +47,7 @@ export default function Home() {
       orePrime,
       oreQuinte,
       oreTotali,
+      studentiDsa: data.studentiDsa,
     };
 
     setResult(prospettoResult);
@@ -56,6 +57,7 @@ export default function Home() {
       classiStandard: data.classiStandard,
       classiPrime: data.classiPrime,
       classiQuinte: data.classiQuinte,
+      studentiDsa: data.studentiDsa,
       oreStandard,
       orePrime,
       oreQuinte,
@@ -144,6 +146,11 @@ export default function Home() {
                               Classi Quinte: {p.classiQuinte} ({p.oreQuinte}h)
                             </div>
                           </div>
+                          {p.studentiDsa > 0 && (
+                            <div className="text-sm text-muted-foreground mt-1" data-testid={`text-dsa-${p.id}`}>
+                              Studenti con DSA: {p.studentiDsa}
+                            </div>
+                          )}
                         </div>
                       </CardContent>
                     </Card>

@@ -8,6 +8,7 @@ export const prospetti = pgTable("prospetti", {
   classiStandard: integer("classi_standard").notNull(),
   classiPrime: integer("classi_prime").notNull(),
   classiQuinte: integer("classi_quinte").notNull(),
+  studentiDsa: integer("studenti_dsa").notNull().default(0),
   oreStandard: integer("ore_standard").notNull(),
   orePrime: integer("ore_prime").notNull(),
   oreQuinte: integer("ore_quinte").notNull(),
@@ -23,6 +24,7 @@ export const prospettoSchema = z.object({
   classiStandard: z.number().min(0, "Numero non valido"),
   classiPrime: z.number().min(0, "Numero non valido"),
   classiQuinte: z.number().min(0, "Numero non valido"),
+  studentiDsa: z.number().min(0, "Numero non valido"),
 });
 
 export type ProspettoInput = z.infer<typeof prospettoSchema>;
@@ -32,4 +34,5 @@ export interface ProspettoResult extends ProspettoInput {
   oreStandard: number;
   orePrime: number;
   oreQuinte: number;
+  studentiDsa: number;
 }

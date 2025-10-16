@@ -36,6 +36,9 @@ export function PrintView({ result }: PrintViewProps) {
         <div className="mb-6">
           <h3 className="text-lg font-semibold mb-2">Professore</h3>
           <p className="text-xl">{result.nomeProf}</p>
+          {result.studentiDsa > 0 && (
+            <p className="text-sm text-gray-600 mt-2">Studenti con DSA: {result.studentiDsa}</p>
+          )}
         </div>
 
         <table className="w-full border-collapse mb-6">

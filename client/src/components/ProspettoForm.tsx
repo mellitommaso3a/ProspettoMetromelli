@@ -25,6 +25,7 @@ export function ProspettoForm({ onSubmit }: ProspettoFormProps) {
       classiStandard: 0,
       classiPrime: 0,
       classiQuinte: 0,
+      studentiDsa: 0,
     },
   });
 
@@ -120,6 +121,30 @@ export function ProspettoForm({ onSubmit }: ProspettoFormProps) {
                   {...field}
                   onChange={(e) => field.onChange(Number(e.target.value))}
                   data-testid="input-classi-quinte"
+                  className="h-10"
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="studentiDsa"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel className="text-sm font-medium uppercase tracking-wide">
+                Studenti con DSA
+              </FormLabel>
+              <FormControl>
+                <Input
+                  type="number"
+                  min="0"
+                  placeholder="0"
+                  {...field}
+                  onChange={(e) => field.onChange(Number(e.target.value))}
+                  data-testid="input-studenti-dsa"
                   className="h-10"
                 />
               </FormControl>
