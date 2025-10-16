@@ -11,6 +11,7 @@ import { type ProspettoInput, type ProspettoResult, type Prospetto, type InsertP
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import logoPath from "@assets/download_1760597321688.png";
+import backgroundPath from "@assets/image_1760598632738.png";
 
 export default function Home() {
   const [result, setResult] = useState<ProspettoResult | null>(null);
@@ -72,8 +73,19 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b sticky top-0 bg-background z-10">
+    <div className="min-h-screen bg-background relative">
+      <div 
+        className="fixed inset-0 z-0 opacity-20 dark:opacity-10"
+        style={{
+          backgroundImage: `url(${backgroundPath})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      />
+      <div className="fixed inset-0 z-0 bg-gradient-to-b from-background/95 via-background/90 to-background/95" />
+      <div className="relative z-10">
+        <header className="border-b sticky top-0 bg-background/80 backdrop-blur-sm z-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img 
@@ -215,6 +227,7 @@ export default function Home() {
           </p>
         </div>
       </footer>
+      </div>
     </div>
   );
 }
